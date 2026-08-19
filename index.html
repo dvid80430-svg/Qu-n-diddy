@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>UltraLock</title>
+<style>
+:root{--bg:#05030b;--panel:#0d0818;--purple:#b62cff;--cyan:#35eaff;--text:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#32105b 0,#090510 35%,#05030b 75%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif;min-height:100vh}
+.app{max-width:1100px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 18px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid #9d2cff;border-radius:20px;background:#0b0713e8;box-shadow:0 0 28px #9d2cff55}
+.logo{font-size:29px;font-weight:900;font-style:italic;letter-spacing:2px;text-shadow:0 0 16px #c54cff}
+.vip{padding:9px 13px;border:1px solid #ffd43b;border-radius:12px;color:#ffd43b;font-weight:800}
+.hero{margin-top:16px;padding:30px 24px;border-radius:22px;border:1px solid #a62cff;background:linear-gradient(120deg,#22063c,#07162c,#21052f);box-shadow:0 0 35px #a62cff45}
+.hero h1{margin:0;font-size:clamp(30px,6vw,48px)}.hero p{color:var(--cyan);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.card{background:#0c0815dd;border:1px solid #342044;border-radius:17px;padding:16px;box-shadow:0 0 18px #6d2b9930}.label{color:#888;font-size:12px}.value{font-size:27px;font-weight:900;margin-top:5px}.bar{height:6px;background:#251b30;border-radius:8px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8d2cff,#35eaff);border-radius:8px}
+.panel{margin-top:14px}.panel h2{margin:0 0 12px}.features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.feature{display:flex;align-items:center;justify-content:space-between;padding:15px;background:#0a0711;border:1px solid #33203f;border-radius:15px}.name{font-weight:800}.sub{font-size:11px;color:#777;margin-top:4px}.toggle{width:55px;height:31px;border-radius:20px;background:#282432;padding:3px;cursor:pointer}.toggle span{display:block;width:25px;height:25px;border-radius:50%;background:#eee;transition:.2s}.toggle.on{background:var(--purple);box-shadow:0 0 17px #b62cff}.toggle.on span{transform:translateX(24px)}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.actions button{padding:14px;border-radius:14px;border:1px solid #7030a2;background:#120b1c;color:#fff;font-weight:800;cursor:pointer}.actions button:active{transform:scale(.97)}
+footer{text-align:center;color:#777;font-size:11px;margin:20px}.safe{color:#5dff9b}
+.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);padding:12px 18px;background:#170a25;border:1px solid #b62cff;border-radius:13px;box-shadow:0 0 22px #b62cff88;z-index:20}
+@media(max-width:700px){.grid,.features,.actions{grid-template-columns:1fr}.app{padding-left:12px;padding-right:12px}.hero{padding:24px 18px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="logo">ULTRALOCK</div><div class="vip">♛ VIP</div></header>
+<section class="hero"><h1>DOMINATE THE GAME</h1><p>ULTRALOCK • iPAD DEMO MODE</p></section>
+
+<section class="grid">
+<div class="card"><div class="label">HEADSHOT RATE</div><div class="value">68%</div><div class="bar"><i style="width:68%"></i></div></div>
+<div class="card"><div class="label">KILLS</div><div class="value">1,257</div><div class="bar"><i style="width:78%"></i></div></div>
+<div class="card"><div class="label">ACCURACY</div><div class="value">82%</div><div class="bar"><i style="width:82%"></i></div></div>
+</section>
+
+<section class="card panel">
+<h2>🎯 FEATURE PANEL</h2>
+<div class="features" id="features"></div>
+</section>
+
+<section class="card panel">
+<h2>⚡ QUICK ACTIONS</h2>
+<div class="actions">
+<button onclick="toast('Cache cleared — demo')">🗑 Cache</button>
+<button onclick="toast('FPS Boost — demo')">🚀 FPS Boost</button>
+<button onclick="toast('Security checked — demo')">🛡 Security</button>
+<button onclick="resetAll()">↻ Reset</button>
+</div>
+</section>
+
+<footer>UltraLock <span class="safe">● DEMO / UI ONLY</span><br>Không can thiệp hoặc kết nối với Free Fire.</footer>
+</main>
+<script>
+const names=['🎯 AimLock','🧍 AimBody','💀 Head Lock','🔫 No Recoil','⚡ Fast Switch','🔥 Auto Shoot'];
+const box=document.getElementById('features');
+names.forEach((n,i)=>{box.innerHTML+=`<div class="feature"><div><div class="name">${n}</div><div class="sub">Demo toggle — UI only</div></div><div class="toggle" data-i="${i}" onclick="toggle(this)"><span></span></div></div>`});
+function toggle(x){x.classList.toggle('on');toast(x.classList.contains('on')?'Enabled — demo only':'Disabled — demo only')}
+function resetAll(){document.querySelectorAll('.toggle').forEach(x=>x.classList.remove('on'));toast('All settings reset')}
+function toast(t){let x=document.querySelector('.toast');if(x)x.remove();x=document.createElement('div');x.className='toast';x.textContent=t;document.body.appendChild(x);setTimeout(()=>x.remove(),1400)}
+</script>
+</body>
+</html>
